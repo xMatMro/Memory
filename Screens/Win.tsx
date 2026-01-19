@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, ImageBackground, TouchableOpacity } from 'react-native'
 import React, { useEffect } from 'react'
-import { addHistory } from '../storage/history'
+import { getHistory, addHistory } from '../storage/history'
 
 const Win = ({ navigation, route }) => {
     const items = route.params
@@ -19,17 +19,22 @@ const Win = ({ navigation, route }) => {
 
     useEffect(() => {
         const save = async () => {
-            const newItem = {
-                day: date.toLocaleDateString(),
-                hour: date.toLocaleTimeString(),
-                mode,
-                motive,
-                moves
-            }
+            const data = await getHistory()
+            if (data) {
+                const idx = data.length > 0 ? data[data.length - 1].index : 1
+                const newItem = {
+                    day: date.toLocaleDateString(),
+                    hour: date.toLocaleTimeString(),
+                    mode: mode,
+                    motive: motive,
+                    moves: moves,
+                    index: idx
+                }
 
-            await addHistory(newItem)
-            console.log('Zapisano:', newItem)
+                await addHistory(newItem)
+            }
         }
+
 
         save()
     }, [])
@@ -43,7 +48,11 @@ const Win = ({ navigation, route }) => {
                     <View style={styles.textBox}>
                         <Text style={styles.text}>Gratulacje!!! Wygrałeś!!!</Text>
                     </View>
-                    <TouchableOpacity onPress={() => navigation.navigate('Home')} style={styles.button}>
+                    <TouchableOpacity onPress={() => navigation.reset({
+                        index: 0,
+                        routes: [{ name: 'Home' }],
+                    })}
+                        style={styles.button}>
                         <Text style={{ color: 'white', textAlign: 'center' }}>Zagraj ponownie</Text>
                     </TouchableOpacity>
                 </View>

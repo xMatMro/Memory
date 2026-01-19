@@ -24,7 +24,7 @@ export default function App() {
           <Stack.Screen name='Home' component={Home} options={{
             title: 'Memory',
             headerStyle: {
-              backgroundColor: '#021573',
+              backgroundColor: '#0143d7',
               shadowOffset: {
                 width: 0,
                 height: 5
@@ -50,7 +50,7 @@ export default function App() {
           <Stack.Screen name='Game' component={Game} options={{
             title: 'Memory :)',
             headerStyle: {
-              backgroundColor: '#021573',
+              backgroundColor: '#0143d7',
               shadowOffset: {
                 width: 0,
                 height: 5
@@ -78,7 +78,7 @@ export default function App() {
           <Stack.Screen name='History' component={History} options={{
             title: 'Historia',
             headerStyle: {
-              backgroundColor: '#021573',
+              backgroundColor: '#0143d7',
               shadowOffset: {
                 width: 0,
                 height: 5

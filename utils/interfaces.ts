@@ -12,4 +12,5 @@ export interface historyItem{
     mode:string
     motive:string
     moves:number
+    index:number
 }
